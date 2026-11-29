@@ -26,34 +26,39 @@ document.getElementById("mapLink").href = wedding.mapUrl;
 
 const cover = document.getElementById("cover");
 const openButton = document.getElementById("openInvite");
-
-// لازم نعرّف الصوت قبل استخدامه
 const audio = document.getElementById("weddingMusic");
 const musicToggle = document.getElementById("musicToggle");
 
-openButton.addEventListener("click", async () => {
-  cover.classList.add("open");
+if (openButton && cover) {
+  openButton.addEventListener("click", async () => {
+    console.log("تم الضغط على ختم الشمع");
 
-  // تشغيل الأغنية
-  if (audio) {
-    audio.loop = true;
-    try {
-      await audio.play();
-      musicToggle.textContent = "Ⅱ";
-    } catch (error) {
-      console.log("تعذر تشغيل الموسيقى:", error);
+    cover.classList.add("open");
+
+    if (audio) {
+      audio.loop = true;
+      try {
+        await audio.play();
+        if (musicToggle) musicToggle.textContent = "Ⅱ";
+      } catch (error) {
+        console.log("تعذر تشغيل الموسيقى:", error);
+      }
     }
-  }
 
-  setTimeout(() => {
-    cover.classList.add("hidden");
+    setTimeout(() => {
+      cover.classList.add("hidden");
 
-    const invite = document.getElementById("invitation");
-    invite.classList.remove("hidden");
+      const invite = document.getElementById("invitation");
 
-    window.scrollTo({top: 0, behavior: "smooth"});
-  }, 950);
-});
+      if (invite) {
+        invite.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }, 950);
+  });
+} else {
+  console.error("لم يتم العثور على زر الختم أو الغلاف");
+}
 
 function updateCountdown() {
   const diff = new Date(wedding.date).getTime() - Date.now();
