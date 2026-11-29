@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b35">
+  <title>دعوة زفاف | Wedding Invitation</title>
+  <meta name="description" content="يسعدنا دعوتكم لمشاركتنا أجمل أيام حياتنا">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Serif+Display&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <main>
+    <section class="cover" id="cover" aria-label="فتح الدعوة">
+      <div class="cover-ornament">✦</div>
+      <p class="eyebrow">بكل الحب ندعوكم لمشاركتنا فرحتنا</p>
+      <h1 class="cover-title">A DAY TO<br><em>remember</em></h1>
+      <p class="cover-sub">دعوة زفاف</p>
+      <button class="envelope" id="openInvite" aria-label="افتح الدعوة">
+        <span class="envelope-flap"></span>
+        <span class="envelope-paper"><span>M <small>&</small> SH</span></span>
+        <span class="wax">M<span>&</span>SH</span>
+      </button>
+      <p class="tap-hint">اضغط على ختم الشمع لفتح الدعوة<br><span></span></p>
+      <div class="cover-bottom">WITH LOVE · 2026</div>
+    </section>
+
+    <div class="invitation hidden" id="invitation">
+      <header class="hero">
+        <div class="topline"><span>THE WEDDING OF</span><span>دعوة خاصة</span></div>
+        <p class="intro">بسم الله الرحمن الرحيم</p>
+        <p class="intro-en">Two hearts, one beautiful story</p>
+        <h1><span data-bride>Sherouk</span><i>&</i><span data-groom>Mohamed</span></h1>
+        <p class="hero-note">يتشرفان بدعوتكم لحضور حفل زفافهما</p>
+        <p class="hero-note-en">Joyfully invite you to celebrate their wedding</p>
+        <div class="hero-flower">✿</div>
+        <div class="date-line"><span data-date-label>السبت، 19 ديسمبر 2026</span><b>✦</b><span data-time>07:00 مساءً | 7:00 PM</span></div>
+      </header>
+
+      <section class="count-section">
+        <p class="eyebrow">THE COUNTDOWN</p>
+        <h2>الوقت المتبقي لليلتنا</h2>
+        <div class="countdown" aria-live="polite">
+          <div><strong id="days">00</strong><span>أيام · DAYS</span></div>
+          <div><strong id="hours">00</strong><span>ساعات · HRS</span></div>
+          <div><strong id="minutes">00</strong><span>دقائق · MIN</span></div>
+          <div><strong id="seconds">00</strong><span>ثواني · SEC</span></div>
+        </div>
+      </section>
+
+      <section class="details section">
+        <p class="eyebrow">SAVE THE DATE</p>
+        <h2>تفاصيل يومنا</h2>
+        <div class="detail-grid">
+          <article class="detail-card"><span class="detail-icon">✧</span><h3>التاريخ والوقت</h3><p data-date-full>السبت، 19 ديسمبر 2026</p><p data-time-full>07:00 مساءً | 7:00 PM</p><small>DATE & TIME</small></article>
+          <article class="detail-card"><span class="detail-icon">⌖</span><h3>المكان</h3><p data-venue>Pyramids Hall</p><p data-address></p><small>THE VENUE</small><a id="mapLink" href="#" target="_blank" rel="noopener">عرض الموقع على الخريطة ↗</a></article>
+          <article class="detail-card"><span class="detail-icon">✿</span><h3>ننتظركم</h3><p>حضوركم يكمل فرحتنا</p><p>Kindly join our celebration</p><small>WITH LOVE</small></article>
+        </div>
+      </section>
+
+      <section class="gallery section">
+        <p class="eyebrow"></p><h2>لحظات من حكايتنا</h2>
+        
+        <div class="photo-grid">
+          <img src="C:\Users\LENOVO\Downloads\wedding_invitation_customized\wedding_invitation\assets\photo-1.jpeg" alt="صورة للعروسين - 1">
+          <img src="C:\Users\LENOVO\Downloads\wedding_invitation_customized\wedding_invitation\assets\photo-2.jpeg" alt="صورة للعروسين - 2">
+          <img src="C:\Users\LENOVO\Downloads\wedding_invitation_customized\wedding_invitation\assets\photo-3.jpeg" alt="صورة للعروسين - 3">
+        </div>
+      </section>
+
+      <section class="guestbook section">
+     
+        <p class="muted">كلماتكم ودعواتكم هتفضل ذكرى جميلة معانا</p>
+        <form id="guestForm">
+          <label>اسمك <span>Your name</span><input name="name" required maxlength="60" placeholder="اكتب اسمك"></label>
+          <label>رسالتك <span>Your message</span><textarea name="message" required maxlength="500" rows="4" placeholder="اكتب تهنئتك للعروسين..."></textarea></label>
+          <button class="btn" type="submit">إرسال الرسالة · Send a note</button>
+          <p class="form-status" id="formStatus" role="status"> </p>
+        </form>
+      
+      </section>
+
+      <section class="music-bar">
+        <button id="musicToggle" class="music-button" aria-label="تشغيل الموسيقى">♫</button>
+        <span><b>Our song</b><small>اضغط لتشغيل الموسيقى</small></span>
+        <audio id="weddingMusic" loop>
+  <source src="C:\Users\LENOVO\Downloads\wedding_invitation_customized\wedding_invitation\assets\your-song.mpeg" type="audio/mpeg">
+</audio>
+      </section>
+
+      <footer>
+        <div class="footer-flower">✿</div>
+        <p>وجودكم أجمل هدية</p><h2 data-couple-footer>Sherouk & Mohamed</h2>
+        <span>MADE WITH LOVE · 2026</span>
+      </footer>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
