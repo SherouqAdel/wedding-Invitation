@@ -70,8 +70,6 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-const audio = document.getElementById("weddingMusic");
-const musicToggle = document.getElementById("musicToggle");
 musicToggle.addEventListener("click", async () => {
   if (audio.paused) {
     try { await audio.play(); musicToggle.textContent = "Ⅱ"; }
