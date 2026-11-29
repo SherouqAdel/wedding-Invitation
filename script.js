@@ -26,15 +26,20 @@ document.getElementById("mapLink").href = wedding.mapUrl;
 
 const cover = document.getElementById("cover");
 const openButton = document.getElementById("openInvite");
+
+// لازم نعرّف الصوت قبل استخدامه
+const audio = document.getElementById("weddingMusic");
+const musicToggle = document.getElementById("musicToggle");
+
 openButton.addEventListener("click", async () => {
   cover.classList.add("open");
 
-  // تشغيل الأغنية عند الضغط على ختم الظرف
+  // تشغيل الأغنية
   if (audio) {
     audio.loop = true;
     try {
       await audio.play();
-      document.getElementById("musicToggle").textContent = "Ⅱ";
+      musicToggle.textContent = "Ⅱ";
     } catch (error) {
       console.log("تعذر تشغيل الموسيقى:", error);
     }
@@ -42,9 +47,11 @@ openButton.addEventListener("click", async () => {
 
   setTimeout(() => {
     cover.classList.add("hidden");
+
     const invite = document.getElementById("invitation");
     invite.classList.remove("hidden");
-    window.scrollTo({top:0, behavior:"smooth"});
+
+    window.scrollTo({top: 0, behavior: "smooth"});
   }, 950);
 });
 
